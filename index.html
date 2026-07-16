@@ -98,7 +98,7 @@
             color: #2c3e50;
         }
 
-        /* ৩. সাইড ড্রয়ার মেন্যু (Mobile Sidebar Menu) */
+        /* ৩. সাইড ড্রয়ার মেন্যু (Mobile Sidebar Menu) */
         .mobile-menu-overlay {
             position: fixed;
             top: 0;
@@ -301,7 +301,7 @@
             background-color: #e74c3c;
         }
 
-        /* === নতুন কোড: অর্ডার ফর্ম ডিজাইন (যা আপনার আগের ডিজাইনে কোনো এফেক্ট করবে না) === */
+        /* === অর্ডার ফর্ম ডিজাইন === */
         .checkout-container {
             max-width: 600px;
             margin: 50px auto;
@@ -310,7 +310,7 @@
             border-radius: 10px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             border-top: 5px solid #e74c3c;
-            display: none; /* প্রথমে লুকানো থাকবে, Add To Cart চাপলে শো করবে */
+            display: none;
         }
         .checkout-container.active {
             display: block;
@@ -328,7 +328,7 @@
         }
         .form-group {
             margin-bottom: 18px;
-            text-align: left; /* যাতে টেক্সটগুলো বাম পাশে থাকে */
+            text-align: left;
         }
         .form-group label {
             display: block;
@@ -369,7 +369,7 @@
             background-color: #219150;
         }
 
-        /* ৭. ওয়েবসাইটের সুবিধাসমূহ (Features/Facilities) */
+        /* ৭. ওয়েবসাইটের সুবিধাসমূহ (Features/Facilities) */
         .features {
             background-color: #fff;
             display: grid;
@@ -454,7 +454,7 @@
             font-size: 12px;
         }
 
-        /* ৯. রেসপনসিভ মিডিয়া কোয়েরি */
+        /* ৯. রেসপনসিভ মিডিয়া কোয়েরি */
         @media (max-width: 768px) {
             .nav-menu {
                 display: none;
@@ -478,7 +478,6 @@
             .hero p {
                 font-size: 14px;
             }
-            /* মোবাইলে প্রোডাক্ট কার্ড এবং ক্যাটাগরিগুলো সুন্দর দেখানোর জন্য গ্রিড পরিবর্তন */
             .products {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
@@ -520,10 +519,8 @@
 </head>
 <body>
 
-    <!-- ব্যাকগ্রাউন্ড ঝাপসা করার লেয়ার -->
     <div class="overlay-bg" id="overlayBg" onclick="toggleMenu()"></div>
 
-    <!-- সাইড ড্রয়ার মেন্যু (মোবাইলের জন্য) -->
     <div class="mobile-menu-overlay" id="mobileMenu">
         <div class="close-menu" onclick="toggleMenu()">&times;</div>
         <div class="mobile-logo">MRN <span>Clothing</span></div>
@@ -536,7 +533,6 @@
         </ul>
     </div>
 
-    <!-- হেডার এবং মেন্যু বার -->
     <header>
         <div class="nav-container">
             <div class="menu-toggle" onclick="toggleMenu()">
@@ -545,7 +541,6 @@
 
             <div class="logo">MRN<span>Clothing Shop</span></div>
             
-            <!-- ডেস্কটপ মেন্যু -->
             <ul class="nav-menu">
                 <li><a href="#">Home</a></li>
                 <li><a href="#categories">Categories</a></li>
@@ -565,14 +560,12 @@
         </div>
     </header>
 
-    <!-- হিরো সেকশন (ব্যানার) -->
     <section class="hero">
         <h1>Eid Collection 2026</h1>
         <p>Discover modern traditional & trending outfit designs on MRN Clothing</p>
         <button class="hero-btn" onclick="scrollToProducts()">Shop Now</button>
     </section>
 
-    <!-- ক্যাটাগরি সেকশন -->
     <h2 class="section-title" id="categories">Shop By Category</h2>
     <section class="categories">
         <div class="category-card" onclick="alert('Loading Men\'s Collection...')">
@@ -589,123 +582,112 @@
         </div>
     </section>
 
-    <!-- প্রোডাক্ট গ্রিড সেকশন -->
     <h2 class="section-title" id="products">New & Trending Arrivals</h2>
     <section class="products">
         
-        <!-- ১. পাঞ্জাবি (Panjabi) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=350&auto=format&fit=crop" alt="Designer Panjabi">
             <div class="product-info">
                 <div class="product-title">Premium Silk Designer Panjabi</div>
                 <div class="product-price">৳ ২,৪৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Premium Silk Designer Panjabi', '৳ ২,৪৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Premium Silk Designer Panjabi', 2450)">Add To Cart</button>
         </div>
 
-        <!-- ২. থ্রি পিস (Three Piece) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1610030469668-93535c17b6b3?q=80&w=350&auto=format&fit=crop" alt="Women Three Piece">
             <div class="product-info">
                 <div class="product-title">Georgette Exclusive Three Piece</div>
                 <div class="product-price">৳ ৩,৮০০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Georgette Exclusive Three Piece', '৳ ৩,৮০০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Georgette Exclusive Three Piece', 3800)">Add To Cart</button>
         </div>
 
-        <!-- ৩. শার্ট (Shirt) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=350&auto=format&fit=crop" alt="Casual Shirt">
             <div class="product-info">
                 <div class="product-title">Premium Cotton Casual Shirt</div>
                 <div class="product-price">৳ ১,২০০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Premium Cotton Casual Shirt', '৳ ১,২০০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Premium Cotton Casual Shirt', 1200)">Add To Cart</button>
         </div>
 
-        <!-- ৪. টি শার্ট (T-Shirt) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=350&auto=format&fit=crop" alt="T Shirt">
             <div class="product-info">
                 <div class="product-title">Solid Slim-Fit Cotton T-Shirt</div>
                 <div class="product-price">৳ ৫৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Solid Slim-Fit Cotton T-Shirt', '৳ ৫৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Solid Slim-Fit Cotton T-Shirt', 550)">Add To Cart</button>
         </div>
 
-        <!-- ৫. জিন্স প্যান্ট (Jeans Pant) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=350&auto=format&fit=crop" alt="Jeans Pant">
             <div class="product-info">
                 <div class="product-title">Regular Fit Stretchable Jeans</div>
                 <div class="product-price">৳ ১,৬৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Regular Fit Stretchable Jeans', '৳ ১,৬৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Regular Fit Stretchable Jeans', 1650)">Add To Cart</button>
         </div>
 
-        <!-- ৬. ট্রাউজার (Trouser) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=350&auto=format&fit=crop" alt="Trouser">
             <div class="product-info">
                 <div class="product-title">Comfy Athletic Track Trouser</div>
                 <div class="product-price">৳ ৭৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Comfy Athletic Track Trouser', '৳ ৭৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Comfy Athletic Track Trouser', 750)">Add To Cart</button>
         </div>
 
-        <!-- ৭. জুব্বা (Jubba) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=350&auto=format&fit=crop" alt="Jubba">
             <div class="product-info">
                 <div class="product-title">Traditional Arabic Slim Fit Jubba</div>
                 <div class="product-price">৳ ২,৯৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Traditional Arabic Slim Fit Jubba', '৳ ২,৯৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Traditional Arabic Slim Fit Jubba', 2950)">Add To Cart</button>
         </div>
 
-        <!-- ৮. বোরকা (Burka) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=350&auto=format&fit=crop" alt="Burka">
             <div class="product-info">
                 <div class="product-title">Dubai Cherry Fabric Designer Borka</div>
                 <div class="product-price">৳ ৩,২০০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Dubai Cherry Fabric Designer Borka', '৳ ৩,২০০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Dubai Cherry Fabric Designer Borka', 3200)">Add To Cart</button>
         </div>
 
-        <!-- ৯. মেয়েদের টপস (Women Tops) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=350&auto=format&fit=crop" alt="Women Tops">
             <div class="product-info">
                 <div class="product-title">Stylish Western Tops for Girls</div>
                 <div class="product-price">৳ ৯৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Stylish Western Tops for Girls', '৳ ৯৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Stylish Western Tops for Girls', 950)">Add To Cart</button>
         </div>
 
-        <!-- ১০. বাচ্চাদের পোশাক (Child Outfit) -->
         <div class="product-card">
             <img class="product-img" src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=350&auto=format&fit=crop" alt="Child Dress">
             <div class="product-info">
                 <div class="product-title">Premium Comfort Kids Outfit Set</div>
                 <div class="product-price">৳ ১,১৫০</div>
             </div>
-            <button class="add-to-cart" onclick="addToCart('Premium Comfort Kids Outfit Set', '৳ ১,১৫০')">Add To Cart</button>
+            <button class="add-to-cart" onclick="addToCart('Premium Comfort Kids Outfit Set', 1150)">Add To Cart</button>
         </div>
 
     </section>
 
-    <!-- === নতুন কোড: নতুন ডেডিকেটেড ক্যাশ অন ডেলিভারি অর্ডার ফরম সেকশন === -->
+    <!-- === নতুন ডেডিকেটেড ক্যাশ অন ডেলিভারি অর্ডার ফরম সেকশন === -->
     <section class="checkout-container" id="checkoutSection">
         <h2 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Confirm Your Order</h2>
-        <p style="text-align: center; font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">অর্ডারটি সম্পন্ন করতে নিচের তথ্যগুলো সঠিক উপায়ে পূরণ করুন।</p>
+        <p style="text-align: center; font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">অর্ডারটি সম্পন্ন করতে নিচের তথ্যগুলো সঠিক উপায়ে পূরণ করুন।</p>
         
-        <!-- কোন প্রোডাক্ট সিলেক্ট হলো তার বিবরণ -->
         <div class="selected-product-summary">
             <strong>Selected Product:</strong>
             <p id="selectedTitle" style="font-weight: 600; color: #e74c3c;"></p>
-            <p>Price: <span id="selectedPrice" style="font-weight: bold;"></span></p>
+            <p>Price: ৳ <span id="selectedPrice" style="font-weight: bold;"></span></p>
             <p>Delivery Fee: <span id="deliveryCost">৳ ৮০</span> (ঢাকার বাইরে ১৫০ টাকা)</p>
+            <p style="font-size: 16px; margin-top: 8px; font-weight: bold; color: #27ae60;">Total Cost: ৳ <span id="totalCost">0</span></p>
         </div>
 
         <form id="orderForm" onsubmit="sendOrderToWhatsApp(event)">
@@ -716,7 +698,7 @@
 
             <div class="form-group">
                 <label for="mobileNo">মোবাইল নাম্বার (Mobile Number) *</label>
-                <input type="tel" id="mobileNo" placeholder="যেমন: 017XXXXXXXX" required pattern="[0-9]{11}">
+                <input type="tel" id="mobileNo" placeholder="যেমন: 017XXXXXXXX" required pattern="01[3-9][0-9]{8}">
             </div>
 
             <div class="form-group">
@@ -745,7 +727,6 @@
         </form>
     </section>
 
-    <!-- ওয়েবসাইটের সুবিধাসমূহ (Features/Facilities) -->
     <section class="features" id="features">
         <div class="feature-box">
             <i class="fas fa-truck"></i>
@@ -769,7 +750,6 @@
         </div>
     </section>
 
-    <!-- ফুটার সেকশন -->
     <footer>
         <div class="footer-container">
             <div class="footer-col">
@@ -801,11 +781,11 @@
 
     <!-- জাভাস্ক্রিপ্ট লজিক -->
     <script>
-        // কাস্টমার যে নাম্বার থেকে অর্ডার রিসিভ করবেন সেটি এখানে দিন (যেমন: 88017xxxxxxxx)
-        // অবশ্যই প্রথমে 88 কান্ট্রি কোড দিয়ে শুরু করতে হবে।
+        // এখানে অবশ্যই আপনার ৮৮ সহ সঠিক হোয়াটসঅ্যাপ নাম্বারটি দিবেন
         const WHATSAPP_NUMBER = "8801700000000"; 
 
         let count = 0;
+        let currentProductPrice = 0;
         
         function toggleMenu() {
             const mobileMenu = document.getElementById("mobileMenu");
@@ -815,48 +795,36 @@
             overlayBg.classList.toggle("active");
         }
 
-        // আগের addToCart ফাংশনটি আপডেট করা হয়েছে যাতে কাস্টমার ক্লিক করলে কার্ট কাউন্ট বাড়ার সাথে সাথে অর্ডার ফর্মটি ওপেন হয়ে স্ক্রল হয়।
         function addToCart(title, price) {
             count++;
             document.getElementById("cartCount").innerHTML = count;
             
-            // অর্ডার ফরমে প্রোডাক্টের নাম এবং প্রাইস অটোমেটিক সেট হবে
-            document.getElementById("selectedTitle").innerText = title;
-            document.getElementById("selectedPrice").innerText = price;
+            currentProductPrice = price;
             
-            // অর্ডার ফর্মটি শো করবে
+            document.getElementById("selectedTitle").innerText = title;
+            document.getElementById("selectedPrice").innerText = price.toLocaleString('bn-BD');
+            
             const checkoutSection = document.getElementById("checkoutSection");
             checkoutSection.classList.add("active");
             
-            alert("অভিনন্দন! আপনার পছন্দের প্রোডাক্টটি সিলেক্ট হয়েছে। নিচের ফর্মে আপনার নাম-ঠিকানা দিন।");
+            // প্রাথমিক ডেলিভারি চার্জসহ টোটাল হিসাব
+            calculateTotal();
             
-            // স্ক্রল করে সরাসরি অর্ডারের ফর্মে নিয়ে যাবে
+            alert("অভিনন্দন! আপনার পছন্দের প্রোডাক্টটি সিলেক্ট হয়েছে। নিচের ফর্মে আপনার নাম-ঠিকানা দিন।");
             checkoutSection.scrollIntoView({ behavior: 'smooth' });
         }
 
-        function showCart() {
-            if (count === 0) {
-                alert("Your cart is empty! Add some products first.");
-            } else {
-                scrollToCheckout();
-            }
+        function calculateTotal() {
+            const division = document.getElementById("division").value;
+            let deliveryCharge = (division === "Dhaka") ? 80 : 150;
+            
+            // যদি কোনো বিভাগ সিলেক্ট করা না থাকে তবে ডিফল্ট ৮০ টাকা ধরে টোটাল হবে
+            if(!division) deliveryCharge = 80; 
+            
+            const total = currentProductPrice + deliveryCharge;
+            document.getElementById("totalCost").innerText = total.toLocaleString('bn-BD');
         }
 
-        function scrollToProducts() {
-            document.getElementById("products").scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // যদি কাস্টমার উপরে ডান পাশে কার্ট আইকনে ক্লিক করে সরাসরি ফর্মে যেতে চায়
-        function scrollToCheckout() {
-            const checkoutSection = document.getElementById("checkoutSection");
-            if(checkoutSection.classList.contains("active")) {
-                checkoutSection.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                alert("দয়া করে প্রথমে যেকোনো একটি প্রোডাক্টের 'Add To Cart' বাটনে ক্লিক করুন!");
-            }
-        }
-
-        // ঢাকা বিভাগের জন্য ডেলিভারি চার্জ ৮০ টাকা, ঢাকার বাইরের জন্য ১৫০ টাকা অটোমেটিক সেট হবে
         function updateDeliveryCharge() {
             const division = document.getElementById("division").value;
             const deliveryCostSpan = document.getElementById("deliveryCost");
@@ -866,37 +834,53 @@
             } else {
                 deliveryCostSpan.innerText = "৳ ১৫০";
             }
+            calculateTotal();
         }
 
-        // কাস্টমার অর্ডার সাবমিট করলে সম্পূর্ণ তথ্য হোয়াটসঅ্যাপে চলে যাবে
+        function scrollToProducts() {
+            document.getElementById("products").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToCheckout() {
+            const checkoutSection = document.getElementById("checkoutSection");
+            if(checkoutSection.classList.contains("active")) {
+                checkoutSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert("দয়া করে প্রথমে যেকোনো একটি প্রোডাক্টের 'Add To Cart' বাটনে ক্লিক করুন!");
+            }
+        }
+
+        // হোয়াটসঅ্যাপে ডাটা পাঠানোর সম্পূর্ণ লজিক
         function sendOrderToWhatsApp(event) {
             event.preventDefault(); 
 
             const product = document.getElementById("selectedTitle").innerText;
-            const price = document.getElementById("selectedPrice").innerText;
-            const delivery = document.getElementById("deliveryCost").innerText;
+            const price = currentProductPrice;
+            const division = document.getElementById("division").value;
+            const deliveryCharge = (division === "Dhaka") ? 80 : 150;
+            const totalCost = price + deliveryCharge;
             
             const name = document.getElementById("fullName").value;
-            const phone = document.getElementById("mobileNo").value;
-            const division = document.getElementById("division").value;
+            const mobile = document.getElementById("mobileNo").value;
             const address = document.getElementById("fullAddress").value;
 
-            // সুন্দর মেসেজ টেমপ্লেট
-            const message = `*নতুন অর্ডারের তথ্য (MRN Shop)*\n\n` +
-                            `📦 *প্রোডাক্ট:* ${product}\n` +
-                            `💵 *দাম:* ${price}\n` +
-                            `🚚 *ডেলিভারি চার্জ:* ${delivery}\n\n` +
-                            `👤 *কাস্টমারের নাম:* ${name}\n` +
-                            `📞 *মোবাইল নাম্বার:* ${phone}\n` +
-                            `🗺️ *বিভাগ:* ${division}\n` +
-                            `📍 *বিস্তারিত ঠিকানা:* ${address}`;
+            // মেসেজ টেক্সট ফরম্যাট তৈরি
+            const message = `*New Order Received!*\n\n` +
+                            `*Product:* ${product}\n` +
+                            `*Price:* ${price} TK\n` +
+                            `*Delivery Charge:* ${deliveryCharge} TK (${division})\n` +
+                            `*Total Cost:* ${totalCost} TK\n\n` +
+                            `*--- Customer Details ---*\n` +
+                            `*Name:* ${name}\n` +
+                            `*Mobile:* ${mobile}\n` +
+                            `*Address:* ${address}`;
 
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+            // হোয়াটসঅ্যাপ এপিআই ইউআরএল তৈরি
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
             
+            // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
             window.open(whatsappUrl, '_blank');
         }
     </script>
-
 </body>
 </html>
